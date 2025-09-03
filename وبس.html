@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dedica</title>
+  <style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fff0f6;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+    }
+
+    .testo-dedica {
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #890b7a;
+        margin-bottom: 20px;
+    }
+
+    /* Pulsante per aprire il video */
+    .btn-video {
+        background: #890b7a;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 8px;
+        border: none;
+        font-weight: bold;
+        font-size: 1.1em;
+        cursor: pointer;
+        margin-bottom: 10px;
+        transition: background 0.2s;
+    }
+    .btn-video:hover {
+        background: #890b7a;
+    }
+
+    /* Pulsante in basso a destra per messaggio */
+    .btn-messaggio {
+        position: fixed;
+        right: 30px;
+        bottom: 30px;
+        background: #890b7a;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 8px;
+        border: none;
+        font-weight: bold;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .btn-messaggio:hover {
+        background: #4e2049;
+    }
+
+    /* Box messaggio */
+    .box-messaggio {
+        display: none;
+        position: fixed;
+        right: 30px;
+        bottom: 80px;
+        background: #ff69b4;
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        max-width: 250px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    /* Overlay video */
+    .overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+    .overlay video {
+        width: 80%;
+        max-width: 700px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    .chiudi {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="testo-dedica">اه استني اخر حاجه نسيت</p>
+
+  <button class="btn-video" onclick="apriVideo()">اتكي هنا</button>
+
+  <button class="btn-messaggio" onclick="toggleMessaggio()">بقولك اي اخر حاجه</button>
+
+  <div class="box-messaggio" id="boxMessaggio">
+    ❤ بحبك
+  </div>
+
+  <!-- Overlay Video -->
+  <div class="overlay" id="videoOverlay">
+      <span class="chiudi" onclick="chiudiVideo()">✖</span>
+      <video controls id="videoPlayer">
+        <source src="mah1.mp4" type="video/mp4">
+        Il tuo browser non supporta il video.
+      </video>
+  </div>
+
+  <script>
+    // Funzioni video
+    function apriVideo() {
+        document.getElementById("videoOverlay").style.display = "flex";
+    }
+
+    function chiudiVideo() {
+        let overlay = document.getElementById("videoOverlay");
+        let video = document.getElementById("videoPlayer");
+        overlay.style.display = "none";
+        video.pause();
+        video.currentTime = 0;
+    }
+
+    // Funzione messaggio
+    function toggleMessaggio() {
+        const box = document.getElementById("boxMessaggio");
+        box.style.display = (box.style.display === "block") ? "none" : "block";
+    }
+  </script>
+
+</body>
+</html>
